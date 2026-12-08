@@ -5,13 +5,12 @@ import { getFirestore } from 'firebase/firestore'
 import { setPersistence, browserSessionPersistence } from 'firebase/auth'
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyBolY_j7UpdbCDyUCMl4wNAUTOcBor2Q_s',
-  authDomain: 'juego-harry-potter-52bdb.firebaseapp.com',
-  projectId: 'juego-harry-potter-52bdb',
-  storageBucket: 'juego-harry-potter-52bdb.appspot.com',
-  messagingSenderId: '32578120456',
-  appId: '1:32578120456:web:f6fc8b8ef6ebdf14619abd',
-  measurementId: 'G-402MB3FY20',
+  apiKey: 'AIzaSyA_9Vzgs0IuP6PR6ud1YJW26xlpmHpRD7Q',
+  authDomain: 'rescate-hogwarts.firebaseapp.com',
+  projectId: 'rescate-hogwarts',
+  storageBucket: 'rescate-hogwarts.firebasestorage.app',
+  messagingSenderId: '553757406712',
+  appId: '1:553757406712:web:e8b5b65e7d049a4715920d',
 }
 
 export const fireBaseApp = initializeApp(firebaseConfig)
