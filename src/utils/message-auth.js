@@ -19,6 +19,9 @@ const handleErrosLogin = (error) => {
       return 'Contraseña incorrecta'
     case 'auth/invalid-credential':
       return 'Credenciales inválidas'
+    case 'auth/network-request-failed':
+    case 'auth/internal-error':
+      return 'No hay conexión con el servidor. Puedes jugar como invitado'
     default:
       return 'Error al iniciar sesión'
   }

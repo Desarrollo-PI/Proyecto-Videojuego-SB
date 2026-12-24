@@ -54,7 +54,11 @@ const ProfilePage = () => {
           <Col className="profile-info" xs={8}>
             <h2>{state.user.name.toUpperCase()}</h2>
             <div className="line-bold"></div>
-            <h3>{state.user.email.toUpperCase()}</h3>
+            <h3>
+              {state.user.isGuest
+                ? 'TU AVANCE SE GUARDA EN ESTE NAVEGADOR'
+                : state.user.email.toUpperCase()}
+            </h3>
             <Row className="stadistic-info">
               <Col>
                 <h4>NIVEL</h4>

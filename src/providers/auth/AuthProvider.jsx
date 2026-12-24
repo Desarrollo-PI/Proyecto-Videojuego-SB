@@ -8,6 +8,13 @@ import {
 } from 'firebase/auth'
 
 import { createUser, getUser, updateUser } from '../../db/user-collection'
+import {
+  closeGuestSession,
+  currentGuest,
+  openGuestSession,
+  saveGuest,
+} from '../../db/guest-session'
+import { setPlayAlone } from '../../socket/socket-manager'
 
 const AuthContext = createContext(null)
 
@@ -59,7 +66,12 @@ export const AuthProvider = ({ children }) => {
   const [state, dispatch] = useReducer(authReducer, initialState)
 
   useEffect(() => {
+    const guest = currentGuest()
+    if (guest) enterAsGuest(guest)
+
     const subscribe = onAuthStateChanged(auth, async (res) => {
+      // The guest does not depend on what Firebase says.
+      if (currentGuest()) return
       if (res) {
         const user = await getUser(res.email)
         if (user.success) {
@@ -77,6 +89,14 @@ export const AuthProvider = ({ children }) => {
     }
   }, [])
 
+  const enterAsGuest = (guest) => {
+    setPlayAlone(true)
+    dispatch({ type: actionTypes.LOGIN, payload: guest })
+  }
+
+  /** Plays without an account and without the backend. */
+  const loginAsGuest = () => enterAsGuest(openGuestSession())
+
   const login = async (email, password) => {
     try {
       dispatch({ type: actionTypes.SET_LOADING, payload: true })
@@ -88,6 +108,12 @@ export const AuthProvider = ({ children }) => {
   }
 
   const logout = async () => {
+    if (state.user?.isGuest) {
+      closeGuestSession()
+      setPlayAlone(false)
+      dispatch({ type: actionTypes.LOGOUT })
+      return { success: true }
+    }
     try {
       await signOut(auth)
       return { success: true }
@@ -137,6 +163,11 @@ export const AuthProvider = ({ children }) => {
   }
 
   const editUser = async (user) => {
+    if (user.isGuest) {
+      saveGuest(user)
+      dispatch({ type: actionTypes.SET_USER, payload: user })
+      return { success: true }
+    }
     try {
       const res = await updateUser(user.email, user)
       if (res.success) {
@@ -167,7 +198,8 @@ export const AuthProvider = ({ children }) => {
 
   const onPassLevel = (level) => {
     const _user = { ...state.user }
-    _user.level = level
+    // To play an old level again does not close the next ones.
+    _user.level = Math.max(_user.level, level)
     editUser(_user)
   }
 
@@ -256,6 +288,7 @@ export const AuthProvider = ({ children }) => {
 
   const functions = {
     login,
+    loginAsGuest,
     register,
     logout,
     onCollect,

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Button, Form, InputGroup } from 'react-bootstrap'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 
-const LoginForm = ({ onLogin, onGoToRegister }) => {
+const LoginForm = ({ onLogin, onPlayAsGuest, onGoToRegister }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -50,9 +50,14 @@ const LoginForm = ({ onLogin, onGoToRegister }) => {
       </Form>
       <hr />
       <h2>¿NO TIENES UNA CUENTA?</h2>
-      <Button variant="secondary" onClick={onGoToRegister}>
-        REGISTRATE
-      </Button>
+      <div className="auth-form-options">
+        <Button variant="secondary" onClick={onPlayAsGuest}>
+          JUGAR COMO INVITADO
+        </Button>
+        <Button variant="secondary" onClick={onGoToRegister}>
+          REGISTRATE
+        </Button>
+      </div>
     </div>
   )
 }

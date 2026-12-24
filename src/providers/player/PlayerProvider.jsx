@@ -25,6 +25,7 @@ export function PlayerProvider({ children }) {
     leader: true,
     leaderSetted: false,
     haveLeviosa: false,
+    alone: false,
   })
 
   const [nearDementor, setNearDementor] = useState(false)
@@ -84,6 +85,7 @@ export function PlayerProvider({ children }) {
       leader: true,
       leaderSetted: false,
       haveLeviosa: false,
+      alone: false,
     })
     setNearDementor(false)
     setInMaze(false)

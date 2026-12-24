@@ -9,7 +9,7 @@ import { handleErrosLogin } from '../../../utils/message-auth'
 import { useAlert } from '../../../providers/alert/AlertProvider'
 
 const LoginPage = () => {
-  const { login } = useAuth()
+  const { login, loginAsGuest } = useAuth()
   const navigate = useNavigate()
   const { handleSound } = useMusic()
   const { openAlert } = useAlert()
@@ -30,6 +30,11 @@ const LoginPage = () => {
       })
   }
 
+  const onPlayAsGuest = () => {
+    loginAsGuest()
+    onGoToMenuLevels()
+  }
+
   const onGoToRegister = () => {
     navigate('/register')
   }
@@ -43,8 +48,8 @@ const LoginPage = () => {
     <>
       <LoginForm
         onLogin={onLogin}
+        onPlayAsGuest={onPlayAsGuest}
         onGoToRegister={onGoToRegister}
-        onGoToMenuLevels={onGoToMenuLevels}
       />
       <AlertCustom />
     </>

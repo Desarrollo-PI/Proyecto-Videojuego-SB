@@ -12,22 +12,23 @@ import Enemies from './enemies/Enemies'
 import Signs from './elements/Signs'
 
 const LevelFourPage = () => {
-  const { player, setPlayer, takeLife, currentHearts } = usePlayer()
+  const { setPlayer, takeLife, currentHearts } = usePlayer()
 
-  socket.on('status-leader', (players) => {
-    const thisPlayer = players.find((player) => player.id === socket.id)
-    setPlayer({
-      ...player,
-      leader: thisPlayer.leader,
-      leaderSetted: true,
-      haveLeviosa: thisPlayer.haveLeviosa,
-    })
-  })
   socket.on('hit-player', (damage) => {
     handleTakeLife(1, damage)
   })
 
   useEffect(() => {
+    socket.on('status-leader', (players) => {
+      const thisPlayer = players.find((player) => player.id === socket.id)
+      setPlayer((prev) => ({
+        ...prev,
+        leader: thisPlayer.leader,
+        leaderSetted: true,
+        haveLeviosa: thisPlayer.haveLeviosa,
+        alone: Boolean(thisPlayer.alone),
+      }))
+    })
     socket.emit('player-connected')
     socket.emit('leader')
     socket.emit('create-enemies', [

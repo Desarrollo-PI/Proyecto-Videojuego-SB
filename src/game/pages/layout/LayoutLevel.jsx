@@ -123,8 +123,15 @@ const LayoutLevel = () => {
           location.pathname === '/level/three' ||
           location.pathname === '/level/four',
       },
+      {
+        id: 3,
+        icon: <GiBoltSpellCast color="yellow" size={25} />,
+        name: 'Leviosa',
+        key: '4',
+        show: player?.alone && location.pathname === '/level/four',
+      },
     ],
-    [player?.haveLeviosa, location.pathname]
+    [player?.haveLeviosa, player?.alone, location.pathname]
   )
 
   const [selectedSpell, setSelectedSpell] = useState({
@@ -257,6 +264,16 @@ const LayoutLevel = () => {
               ),
             })
             chooseSpell(player.haveLeviosa ? 'spellLeviosa' : 'spellIncendio')
+          }
+          break
+        case '4':
+          if (_spells[3].show) {
+            setSelectedSpellIndex(3)
+            setSelectedSpell({
+              ..._spells[3],
+              icon: <GiBoltSpellCast color="yellow" size={50} />,
+            })
+            chooseSpell('spellLeviosa')
           }
           break
         default:
@@ -444,7 +461,9 @@ const LayoutLevel = () => {
         return {
           position: [-6, 4, 0],
           rotation: [0, Math.PI / 2, 0],
-          text: 'Descubre el nuevo hechizo \n Leviosa! \n Presiona 3 para activarlo y \n elevar a tu compañero!',
+          text: player.alone
+            ? 'Hoy juegas sin compañero \n Presiona 3 para usar Incendio \n Presiona 4 para usar Leviosa \n y elevarte tu!'
+            : 'Descubre el nuevo hechizo \n Leviosa! \n Presiona 3 para activarlo y \n elevar a tu compañero!',
         }
     }
   }

@@ -9,7 +9,7 @@ const LevelRouterPage = () => {
   const { handleSound } = useMusic()
 
   const { state, level } = useAuth()
-  const [index, setIndex] = useState(level - 1 || 0)
+  const [index, setIndex] = useState(state.user.isGuest ? 0 : level - 1 || 0)
 
   const handleSelect = (selectedIndex) => {
     setIndex(selectedIndex)

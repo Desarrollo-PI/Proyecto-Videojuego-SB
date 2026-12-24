@@ -103,6 +103,17 @@ REACT_APP_SOCKET_URL=http://localhost:5000
 
 Sin esa variable, el cliente usa `http://localhost:5000` por defecto.
 
+### Jugar como invitado
+
+La página de inicio de sesión tiene el botón **Jugar como invitado**. Abre una sesión
+que vive solo en el navegador, con los cuatro niveles abiertos, así que el juego
+funciona aunque Firebase o el servidor de sockets estén caídos. El avance se guarda en
+`localStorage` y nunca sale del equipo.
+
+El nivel cuatro es para dos jugadores. Si no hay servidor al entrar, `src/socket/local-room.js`
+responde en su lugar y la persona que juega recibe los dos hechizos, Incendio con la
+tecla 3 y Leviosa con la tecla 4.
+
 ## Proceso de diseño y documentación
 
 El juego partió de investigación con usuarios reales y se validó con pruebas por nivel.

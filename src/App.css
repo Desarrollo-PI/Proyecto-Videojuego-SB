@@ -170,6 +170,17 @@
     color 0.5s ease;
 }
 
+.auth-form-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.auth-form-options button {
+  padding-inline: 32px;
+}
+
 .auth-form-container h2 {
   background-color: #1c1e28;
   color: #ffffff;

@@ -1,12 +1,21 @@
 import { RigidBody } from '@react-three/rapier'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePlayer } from '../../../providers/player/PlayerProvider'
+import { useAvatar } from '../../../providers/avatar/AvatarProvider'
+import { socket } from '../../../socket/socket-manager'
 import { useFrame } from '@react-three/fiber'
 import { PositionalAudio } from '@react-three/drei'
 
 export default function Leviosa({ initRotation, initPosition }) {
   const leviosaBodyRef = useRef()
   const { player, setPlayer } = usePlayer()
+  const { avatar } = useAvatar()
+
+  // Without a partner the spell lifts the player who casts it, from the ground.
+  useEffect(() => {
+    const isFalling = Math.abs(avatar.body?.linvel().y ?? 0) > 1
+    if (player.alone && !isFalling) socket.emit('hit-leviosa', { id: 1 })
+  }, [])
 
   function hitObject(e) {
     setPlayer({ ...player, spellLeviosa: false })
