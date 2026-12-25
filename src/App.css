@@ -65,40 +65,7 @@
   background-color: transparent;
 }
 
-/* Start menu */
-
-.start-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: min(360px, 100%);
-  margin-top: 40px;
-}
-
-.start-menu .btn {
-  background-color: #10141b;
-  color: #ffffff;
-  font:
-    16px 'HarryPotter7',
-    sans-serif;
-  padding: 16px;
-  border: #ffffff 1px solid;
-  border-radius: 4px;
-  box-shadow: #000 0px 0px 10px;
-  transition:
-    background-color 0.5s ease,
-    color 0.5s ease;
-}
-
-@media (hover: hover) {
-  .start-menu .btn:hover {
-    background-color: #ffffff;
-    color: #000;
-  }
-}
-
 /* The gold button is the one to go on with. */
-.start-menu .btn.main,
 .menu-body button.main,
 .gameover-buttons button.main,
 .victory-buttons button.main {
@@ -108,7 +75,6 @@
 }
 
 @media (hover: hover) {
-  .start-menu .btn.main:hover,
   .menu-body button.main:hover,
   .gameover-buttons button.main:hover,
   .victory-buttons button.main:hover {
@@ -141,7 +107,8 @@ button:focus-visible {
 .auth-form {
   display: flex;
   flex-direction: column;
-  width: min(400px, 100%);
+  width: 400px;
+  max-width: calc(100vw - 32px);
   border-radius: 8px;
   background-color: transparent;
   margin: 16px 0;
@@ -150,7 +117,8 @@ button:focus-visible {
 .register-form {
   display: flex;
   flex-direction: column;
-  width: min(800px, 100%);
+  width: 800px;
+  max-width: calc(100vw - 32px);
   border-radius: 8px;
   background-color: transparent;
   margin: 16px 16px 16px 16px;
@@ -235,6 +203,27 @@ button:focus-visible {
     color 0.5s ease;
 }
 
+.auth-form-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.auth-form-options button {
+  padding-inline: 32px;
+}
+
+.auth-form-container h2 {
+  background-color: #1c1e28;
+  color: #ffffff;
+  font:
+    16px 'HarryPotter7',
+    sans-serif;
+  padding-bottom: 16px;
+  margin-bottom: 0;
+}
+
 .auth-form-container hr {
   color: #ffffff;
   width: 100%;
@@ -263,7 +252,7 @@ button:focus-visible {
 
 .auth-form-header h1 {
   font:
-    clamp(46px, 7vw, 90px) / 1.1 'HarryPotter',
+    clamp(46px, 7vw, 90px) 'HarryPotter',
     sans-serif;
   text-align: center;
   margin: 0;
@@ -300,29 +289,25 @@ button:focus-visible {
 .background-container::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-color: white;
   opacity: 0;
-  animation: lightning 9s linear infinite;
+  animation: lightning 4s linear infinite;
   z-index: -1;
 }
 
-/* A far lightning. The sky lights up behind the castle and the texts stay
-   readable. */
 @keyframes lightning {
-  0%,
-  88%,
-  100% {
+  0% {
+    opacity: 1;
+  }
+  50% {
     opacity: 0;
   }
-  89% {
-    opacity: 0.3;
-  }
-  91% {
-    opacity: 0.08;
-  }
-  92% {
-    opacity: 0.22;
+  100% {
+    opacity: 0;
   }
 }
 
@@ -372,9 +357,16 @@ button:focus-visible {
 }
 
 .level-view {
+  transition: transform 0.5s ease;
   width: min(620px, 70vw);
   height: clamp(170px, 100vh - 440px, 520px);
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .level-view:hover {
+    transform: scale(1.1);
+  }
 }
 
 .level-arrow {
@@ -500,18 +492,6 @@ button:focus-visible {
     sans-serif;
   text-align: center;
   text-shadow: #000 0px 0px 10px;
-}
-
-/* Turns off the windows of the castle that would shine behind the level. */
-.main-container:has(.level-selector-container) .castle::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    24% 28% at 50% 72%,
-    #1c1e28 82%,
-    transparent 100%
-  );
 }
 
 /* Footer Buttons */
@@ -1293,6 +1273,7 @@ button:focus-visible {
 
   .auth-form-header h1 {
     font-size: clamp(24px, 8.4vw, 40px);
+    line-height: 1.1;
   }
 
   .auth-form-header h2 {
@@ -1397,8 +1378,19 @@ button:focus-visible {
     font-size: 22px;
   }
 
+  .auth-form-container h2 {
+    margin-top: 22px;
+    padding-bottom: 0;
+    background: none;
+  }
+
+  .auth-form-options {
+    gap: 0 12px;
+  }
+
   .custom-alert {
     right: 20px;
+    bottom: 76px;
   }
 }
 
@@ -1411,10 +1403,6 @@ button:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .main-container:has(.start-menu) .auth-form-header h1 {
-    font-size: 15vw;
-  }
-
   .main-container:has(.level-selector-container) {
     padding-bottom: 76px;
   }
@@ -1428,15 +1416,6 @@ button:focus-visible {
 @media (max-height: 480px) {
   .auth-form-header h2 {
     display: none;
-  }
-
-  .start-menu {
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .start-menu .btn {
-    padding: 12px;
   }
 
   .auth-form {
@@ -1546,5 +1525,12 @@ button:focus-visible {
 
   .level-found svg {
     width: 24px;
+  }
+}
+
+/* With room to spare, the title of the first screen takes two lines. */
+@media (max-width: 600px) and (min-height: 700px) {
+  .main-container:has(.auth-form) .auth-form-header h1 {
+    font-size: 15vw;
   }
 }

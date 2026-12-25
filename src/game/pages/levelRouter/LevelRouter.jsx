@@ -18,6 +18,8 @@ const LevelRouterPage = () => {
   const [index, setIndex] = useState(user.isGuest ? 0 : user.level - 1 || 0)
 
   const touchX = useRef(0)
+  const stage = useRef(null)
+  const shown = useRef(index)
 
   const level = levels[index]
   const isLocked = (i) => user.level < i + 1
@@ -31,6 +33,21 @@ const LevelRouterPage = () => {
     handleSound([], ['mainTheme'])
     navigate(level.path)
   }
+
+  // The new level comes in from the side it was asked from.
+  useEffect(() => {
+    const side = Math.sign(index - shown.current)
+    const jump = Math.abs(index - shown.current) === levels.length - 1
+    shown.current = index
+    if (!side || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    stage.current.animate(
+      [
+        { translate: `${(jump ? -side : side) * 160}px 0`, opacity: 0 },
+        { translate: '0 0', opacity: 1 },
+      ],
+      { duration: 450, easing: 'ease-out' }
+    )
+  }, [index])
 
   const onTouchStart = (event) => {
     touchX.current = event.touches[0].clientX
@@ -67,6 +84,7 @@ const LevelRouterPage = () => {
           <FaChevronLeft size={36} />
         </button>
         <div
+          ref={stage}
           className="level-view"
           onClick={play}
           onTouchStart={onTouchStart}

@@ -52,8 +52,8 @@ export const MusicProvider = ({ children }) => {
 
   useEffect(() => {
     const activeSounds = JSON.parse(localStorage.getItem('activeSounds'))
-    const isPlaying = JSON.parse(localStorage.getItem('isPlaying'))
-    setIsPlaying(isPlaying ?? true)
+    const isPlaying = JSON.parse(localStorage.getItem('isPlaying')) ?? true
+    setIsPlaying(isPlaying)
     if (activeSounds) {
       setActiveSounds(activeSounds)
       activeSounds.forEach((sound) => {

@@ -218,6 +218,7 @@ const LayoutLevel = () => {
   }, [player.hearts])
 
   useEffect(() => {
+    handleSound([], ['mainTheme'])
     return () => {
       closeAll()
     }
