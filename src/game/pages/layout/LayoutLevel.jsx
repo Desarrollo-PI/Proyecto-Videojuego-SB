@@ -32,17 +32,11 @@ import Player from '../../globals/player/Player'
 import useMovements from '../../../utils/key-movements'
 import Spells from '../../globals/player/Spells'
 import Text2D from './Text2D'
+import { nextLevel } from '../levelRouter/levels'
 
 const LayoutLevel = () => {
-  const {
-    state,
-    toggleMenu,
-    toggleControls,
-    toggleSettings,
-    closeMenu,
-    closeControls,
-    closeSettings,
-  } = useMenu()
+  const { state, toggleMenu, toggleControls, closeMenu, closeControls } =
+    useMenu()
 
   const { isOpenDialog, message, closeDialog, dialogType } = useDialog()
 
@@ -291,7 +285,6 @@ const LayoutLevel = () => {
   const closeAll = () => {
     closeMenu()
     closeControls()
-    closeSettings()
     closeDialog()
   }
 
@@ -303,6 +296,15 @@ const LayoutLevel = () => {
     navigate('/level-router')
     resetStates()
     reviveBosses()
+  }
+
+  const next = nextLevel(location.pathname)
+
+  const handleNext = () => {
+    resetPositionalSound()
+    resetStates()
+    reviveBosses()
+    navigate(next)
   }
 
   const formatPosition = (pos) => {
@@ -475,11 +477,11 @@ const LayoutLevel = () => {
       <>
         <InterfaceGame
           handleExit={handleExit}
+          handleNext={next && handleNext}
           isOpenMenu={state.isOpenMenu}
           isOpenControls={state.isOpenControls}
           toggleMenu={toggleMenu}
           toggleControls={toggleControls}
-          toggleSettings={toggleSettings}
           spells={_spells}
           selectedSpell={selectedSpell}
           selectedSpellIndex={selectedSpellIndex}

@@ -37,13 +37,20 @@ const FooterButtons = () => {
     <>
       <div className="footer-settings-container">
         {location.pathname === '/level-router' && (
-          <Button variant="secundary" onClick={onGoToProfile}>
+          <Button
+            variant="secundary"
+            title="Tu mago"
+            aria-label="Tu mago"
+            onClick={onGoToProfile}
+          >
             <GiWizardFace size={25} />
           </Button>
         )}
         {location.pathname === '/level-router' && (
           <Button
             variant="secundary"
+            title={isPlaying ? 'Quitar el sonido' : 'Poner el sonido'}
+            aria-label={isPlaying ? 'Quitar el sonido' : 'Poner el sonido'}
             onClick={
               isPlaying
                 ? () => {
@@ -60,7 +67,12 @@ const FooterButtons = () => {
       </div>
       <div className="footer-logout-container">
         {location.pathname === '/level-router' && (
-          <Button variant="secundary" onClick={onLogout}>
+          <Button
+            variant="secundary"
+            title="Salir"
+            aria-label="Salir"
+            onClick={onLogout}
+          >
             <IoLogOut size={25} />
           </Button>
         )}

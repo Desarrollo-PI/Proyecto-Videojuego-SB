@@ -611,6 +611,4 @@ export function WorldLevelOne(props) {
   )
 }
 
-useGLTF.preload('/LevelOnePreview.glb')
-
 export const WorldLevelOneWithRotation = withRotation(WorldLevelOne)

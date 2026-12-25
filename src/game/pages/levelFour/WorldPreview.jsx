@@ -987,6 +987,4 @@ const WorldLevelFourth = (props) => {
   )
 }
 
-useGLTF.preload('/LevelFourPreview.glb')
-
 export const WorldLevelFourWithRotation = withRotation(WorldLevelFourth)

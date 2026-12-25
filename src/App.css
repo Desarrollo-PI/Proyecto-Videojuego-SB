@@ -60,7 +60,67 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
+  padding: 0 16px;
   background-color: transparent;
+}
+
+/* Start menu */
+
+.start-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(360px, 100%);
+  margin-top: 40px;
+}
+
+.start-menu .btn {
+  background-color: #10141b;
+  color: #ffffff;
+  font:
+    16px 'HarryPotter7',
+    sans-serif;
+  padding: 16px;
+  border: #ffffff 1px solid;
+  border-radius: 4px;
+  box-shadow: #000 0px 0px 10px;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.start-menu .btn:hover {
+  background-color: #ffffff;
+  color: #000;
+}
+
+/* The gold button is the one to go on with. */
+.start-menu .btn.main,
+.menu-body button.main,
+.gameover-buttons button.main,
+.victory-buttons button.main {
+  background-color: #b0955e;
+  color: #ffffff;
+  border-color: #b0955e;
+}
+
+.start-menu .btn.main:hover,
+.menu-body button.main:hover,
+.gameover-buttons button.main:hover,
+.victory-buttons button.main:hover {
+  background-color: #6e5729;
+}
+
+.main-container button:active,
+.menu-body button:active,
+.gameover-buttons button:active,
+.victory-buttons button:active {
+  translate: 0 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 /* Auth Form */
@@ -76,16 +136,16 @@
 .auth-form {
   display: flex;
   flex-direction: column;
-  width: 400px;
+  width: min(400px, 100%);
   border-radius: 8px;
   background-color: transparent;
-  margin: 16px 16px 16px 16px;
+  margin: 16px 0;
 }
 
 .register-form {
   display: flex;
   flex-direction: column;
-  width: 800px;
+  width: min(800px, 100%);
   border-radius: 8px;
   background-color: transparent;
   margin: 16px 16px 16px 16px;
@@ -170,27 +230,6 @@
     color 0.5s ease;
 }
 
-.auth-form-options {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-}
-
-.auth-form-options button {
-  padding-inline: 32px;
-}
-
-.auth-form-container h2 {
-  background-color: #1c1e28;
-  color: #ffffff;
-  font:
-    16px 'HarryPotter7',
-    sans-serif;
-  padding-bottom: 16px;
-  margin-bottom: 0;
-}
-
 .auth-form-container hr {
   color: #ffffff;
   width: 100%;
@@ -215,7 +254,7 @@
 
 .auth-form-header h1 {
   font:
-    90px 'HarryPotter',
+    clamp(46px, 7vw, 90px) / 1.1 'HarryPotter',
     sans-serif;
   text-align: center;
   margin: 0;
@@ -223,7 +262,7 @@
 
 .auth-form-header h2 {
   font:
-    30px 'HarryPotter7',
+    clamp(17px, 2.4vw, 30px) 'HarryPotter7',
     sans-serif;
   text-align: center;
 }
@@ -252,25 +291,35 @@
 .background-container::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-color: white;
   opacity: 0;
-  animation: lightning 4s linear infinite;
+  animation: lightning 9s linear infinite;
   z-index: -1;
 }
 
+/* A far lightning. The sky lights up behind the castle and the texts stay
+   readable. */
 @keyframes lightning {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+  0%,
+  88%,
   100% {
     opacity: 0;
+  }
+  89% {
+    opacity: 0.3;
+  }
+  91% {
+    opacity: 0.08;
+  }
+  92% {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-container::after {
+    animation: none;
   }
 }
 
@@ -279,66 +328,95 @@
 .level-selector-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background-color: transparent;
-}
-
-.level-selector {
-  display: flex;
-  flex-direction: column;
-  width: 400px;
-  border-radius: 8px;
-  background-color: transparent;
-  margin: 16px 16px 16px 16px;
-}
-
-.level-carousel {
-  width: 600px;
-  height: 400px;
-}
-
-.level-carousel > .carousel-inner {
-  display: flex;
+  gap: 14px;
   width: 100%;
-  height: 100%;
 }
 
-.level-carousel-item {
-  cursor: pointer;
-  transition: transform 0.5s ease;
-}
-
-.level-carousel-item:hover {
-  transform: scale(1.1);
-  color: #b0955e;
-}
-
-.level-carousel-item.disabled {
-  cursor: not-allowed;
-}
-
-.level-carousel-item > .carousel-caption {
-  bottom: initial;
-  top: 0;
-}
-
-.level-carousel-item h2 {
+.level-name {
+  margin-top: 14px;
   color: #ffffff;
-  font-weight: bold;
+  text-align: center;
+  text-shadow: #000 0px 0px 10px;
+}
+
+.level-name h2 {
   font:
     40px 'HarryPotter',
     sans-serif;
-  text-shadow: #000 0px 0px 10px;
+  margin: 0;
 }
 
-.level-carousel-item h3 {
-  color: #ffffff;
-  font-weight: bold;
+.level-name h3 {
   font:
     20px 'HarryPotter7',
     sans-serif;
-  text-shadow: #000 0px 0px 10px;
+  margin: 0;
+}
+
+.level-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.level-view {
+  width: min(620px, 70vw);
+  height: clamp(170px, 100vh - 440px, 520px);
+  cursor: pointer;
+}
+
+.level-arrow {
+  display: flex;
+  padding: 16px;
+  background: none;
+  border: none;
+  color: #b0955e;
+  transition: color 0.3s ease;
+}
+
+.level-arrow:hover {
+  color: #ffffff;
+}
+
+.level-tabs {
+  display: flex;
+  gap: 30px;
+}
+
+/* The same diamond that shows the spell inside the game. */
+.level-tab {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  transform: rotate(45deg);
+  border: #b0955e 4px solid;
+  background-color: #1c1e28;
+  color: #ffffff;
+  box-shadow: #000 0px 0px 5px;
+  transition: background-color 0.3s ease;
+}
+
+.level-tab span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transform: rotate(-45deg);
+  font:
+    18px 'HarryPotter7',
+    sans-serif;
+}
+
+.level-tab:hover {
+  background-color: #6e5729;
+}
+
+.level-tab[aria-current='true'] {
+  background-color: #b0955e;
+  color: #10141b;
 }
 
 .lock-view {
@@ -347,10 +425,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+  color: #ffffff;
+}
+
+.level-play {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 6px;
+}
+
+.level-found {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b0955e;
+  font:
+    20px 'HarryPotter7',
+    sans-serif;
+  white-space: nowrap;
+  text-shadow: #000 0px 0px 10px;
 }
 
 .play-button {
+  grid-column: 2;
   background-color: #b0955e;
   color: #ffffff;
   font:
@@ -375,6 +474,51 @@
   background-color: #10141b;
   color: #ffffff;
   cursor: not-allowed;
+}
+
+.level-keyboard {
+  display: none;
+  margin: 0;
+  color: #ffffff;
+  font:
+    14px 'HarryPotter7',
+    sans-serif;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .level-keyboard {
+    display: block;
+  }
+}
+
+/* Turns off the windows of the castle that would shine behind the level. */
+.main-container:has(.level-selector-container) .castle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    24% 28% at 50% 72%,
+    #1c1e28 82%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 600px) {
+  .main-container:has(.level-selector-container) {
+    padding-bottom: 80px;
+  }
+
+  .level-stage {
+    gap: 0;
+  }
+
+  .level-arrow {
+    padding: 8px 2px;
+  }
+
+  .level-view {
+    height: clamp(170px, 100vh - 520px, 520px);
+  }
 }
 
 /* Footer Buttons */
@@ -453,7 +597,7 @@
 
   background-image: url('../public/assets/img/paper.png');
   background-size: cover;
-  width: 700px;
+  width: min(700px, 100%);
   height: 420px;
   padding-top: 30px;
 }
@@ -529,6 +673,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .paper-container {
+    background-size: 100% 100%;
+    padding: 30px 24px 0;
+  }
+
+  .paper-container h1 {
+    font-size: 20px;
+  }
+
+  .paper-container h2 {
+    font-size: 32px;
+  }
+
+  .paper-container h3,
+  .paper-container h4 {
+    font-size: 18px;
+  }
+
+  .paper-container h5 {
+    font-size: 22px;
+  }
 }
 
 /* Game Indicators */
@@ -846,6 +1014,7 @@
   flex-direction: column;
   gap: 10px;
   width: 400px;
+  margin-top: 20px;
 }
 
 .control-item {
@@ -871,8 +1040,13 @@
   gap: 10px;
   font-family: 'HarryPotter7', sans-serif;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 14px;
   justify-content: center;
+}
+
+.control-keys {
+  display: flex;
+  gap: 6px;
 }
 
 .control h2 {
@@ -880,13 +1054,6 @@
   color: #b0955e;
   font-family: 'HarryPotter7', sans-serif;
   text-align: center;
-}
-
-.control p {
-  margin-top: 20px;
-  font-family: 'HarryPotter7', sans-serif;
-  font-size: 16px;
-  color: #ffffff;
 }
 
 .dialog {
@@ -941,6 +1108,7 @@
 .house-carousel {
   width: 250px;
   height: 150px;
+  margin-bottom: 16px;
 }
 
 .level-collectibles {
@@ -1006,7 +1174,7 @@
 .gameover h1 {
   color: #b0955e;
   font-family: 'HarryPotter', sans-serif;
-  font-size: 140px;
+  font-size: clamp(60px, 10vw, 140px);
   text-align: center;
 }
 
@@ -1057,7 +1225,7 @@
 .victory h1 {
   color: #b0955e;
   font-family: 'HarryPotter', sans-serif;
-  font-size: 100px;
+  font-size: clamp(44px, 7vw, 100px);
   text-align: center;
 }
 

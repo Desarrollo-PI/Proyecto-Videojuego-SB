@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import LoginForm from './LoginForm'
+import StartMenu from './StartMenu'
 
 import { useAuth } from '../../../providers/auth/AuthProvider'
 import { useNavigate } from 'react-router-dom'
@@ -13,6 +14,7 @@ const LoginPage = () => {
   const navigate = useNavigate()
   const { handleSound } = useMusic()
   const { openAlert } = useAlert()
+  const [withAccount, setWithAccount] = useState(false)
 
   const onLogin = async (email, password) => {
     login(email, password)
@@ -46,11 +48,15 @@ const LoginPage = () => {
 
   return (
     <>
-      <LoginForm
-        onLogin={onLogin}
-        onPlayAsGuest={onPlayAsGuest}
-        onGoToRegister={onGoToRegister}
-      />
+      {withAccount ? (
+        <LoginForm onLogin={onLogin} onBack={() => setWithAccount(false)} />
+      ) : (
+        <StartMenu
+          onPlayAsGuest={onPlayAsGuest}
+          onGoToAccount={() => setWithAccount(true)}
+          onGoToRegister={onGoToRegister}
+        />
+      )}
       <AlertCustom />
     </>
   )

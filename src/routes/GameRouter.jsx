@@ -1,6 +1,13 @@
 import React, { Suspense } from 'react'
-import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  Navigate,
+  useLocation,
+} from 'react-router-dom'
 import ProtectedRouter from './ProtectedRouter'
+import Loader from '../game/pages/layout/Loader'
 
 const LayoutLevel = React.lazy(() => import('../game/pages/layout/LayoutLevel'))
 const LayoutMain = React.lazy(() => import('../game/pages/layout/LayoutMain'))
@@ -27,10 +34,13 @@ const LevelFourPage = React.lazy(
   () => import('../game/pages/levelFour/LevelFourPage')
 )
 
+/** Each level starts from zero, also when it comes right after another one. */
+const Level = () => <LayoutLevel key={useLocation().pathname} />
+
 const GameRouter = () => {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<Loader hasText />}>
         <Routes>
           <Route path="/" element={<LayoutMain />}>
             <Route path="/" element={<Navigate replace to="/login" />} />
@@ -53,7 +63,7 @@ const GameRouter = () => {
               }
             />
           </Route>
-          <Route path="/level" element={<LayoutLevel />}>
+          <Route path="/level" element={<Level />}>
             <Route path="" element={<Navigate replace to="/level-router" />} />
             <Route
               path="one"

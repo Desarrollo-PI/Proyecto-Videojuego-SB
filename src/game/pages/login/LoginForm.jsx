@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Button, Form, InputGroup } from 'react-bootstrap'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 
-const LoginForm = ({ onLogin, onPlayAsGuest, onGoToRegister }) => {
+const LoginForm = ({ onLogin, onBack }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -25,7 +25,7 @@ const LoginForm = ({ onLogin, onPlayAsGuest, onGoToRegister }) => {
           />
         </Form.Group>
         <Form.Group controlId="formBasicPassword">
-          <Form.Label>CONTRASENA</Form.Label>
+          <Form.Label>CONTRASEÑA</Form.Label>
           <InputGroup>
             <Form.Control
               type={showPassword ? 'text' : 'password'}
@@ -45,19 +45,13 @@ const LoginForm = ({ onLogin, onPlayAsGuest, onGoToRegister }) => {
           </InputGroup>
         </Form.Group>
         <Button variant="primary" type="submit" style={{ marginTop: '30px' }}>
-          INICIAR SESION
+          INICIAR SESIÓN
         </Button>
       </Form>
       <hr />
-      <h2>¿NO TIENES UNA CUENTA?</h2>
-      <div className="auth-form-options">
-        <Button variant="secondary" onClick={onPlayAsGuest}>
-          JUGAR COMO INVITADO
-        </Button>
-        <Button variant="secondary" onClick={onGoToRegister}>
-          REGISTRATE
-        </Button>
-      </div>
+      <Button variant="secondary" onClick={onBack}>
+        VOLVER
+      </Button>
     </div>
   )
 }

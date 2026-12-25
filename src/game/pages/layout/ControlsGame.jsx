@@ -1,86 +1,53 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { IoCaretBack } from 'react-icons/io5'
 
-const ControlsGame = ({ isOpenControls, toggleControls }) => {
-  useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpenControls])
+const controls = [
+  { keys: ['W', 'A', 'S', 'D'], description: 'Moverte' },
+  { keys: ['Ratón'], description: 'Mirar alrededor' },
+  { keys: ['Espacio'], description: 'Saltar' },
+  { keys: ['Shift'], description: 'Correr' },
+  { keys: ['F'], description: 'Lanzar el hechizo' },
+  { keys: ['P'], description: 'Cerrar un mensaje' },
+  { keys: ['Esc'], description: 'Pausa' },
+]
 
-  const handleKeyDown = (event) => {
-    if (event.keyCode === 27) {
-      if (isOpenControls) {
-        toggleControls()
-      }
-    }
-  }
-
-  const controls = [
-    {
-      key: 'W',
-      description: 'Mover hacia adelante',
-    },
-    {
-      key: 'A',
-      description: 'Mover hacia la izquierda',
-    },
-    {
-      key: 'S',
-      description: 'Mover hacia atrás',
-    },
-    {
-      key: 'D',
-      description: 'Mover hacia la derecha',
-    },
-    {
-      key: 'F',
-      description: 'Lanzar Hechizo',
-    },
-    {
-      key: 'Shift',
-      description: 'Correr',
-    },
-    {
-      key: '1',
-      description: 'Seleccionar Expelliarmus',
-    },
-    {
-      key: '2',
-      description: 'Seleccionar Lumos',
-    },
-    {
-      key: '3',
-      description: 'Seleccionar Incendio',
-    },
-    {
-      key: '4',
-      description: 'Seleccionar Glacius',
-    },
-  ]
-
+const ControlsGame = ({ isOpenControls, toggleControls, spells }) => {
   if (!isOpenControls) return null
 
+  // Each level has its own spells, so the list comes from the game.
+  const list = [
+    ...controls,
+    ...spells
+      .filter((spell) => spell.show)
+      .map(({ key, name }) => ({ keys: [key], description: name })),
+  ]
+
   return (
-    <div>
-      <div className="menu-container">
-        <div className="control">
-          <div className="control-header">
-            <h2>Instrucciones</h2>
-            <button onClick={toggleControls} className="control-back">
-              <IoCaretBack size={35} />
-            </button>
-          </div>
-          <p>Utiliza las teclas:</p>
-          <div className="control-list">
-            {controls.map((control, index) => (
-              <div key={index} className="control-item">
-                <div className="control-description">{control.description}</div>
-                <div className="control-key">{control.key}</div>
+    <div className="menu-container">
+      <div className="control">
+        <div className="control-header">
+          <h2>Controles</h2>
+          <button
+            onClick={toggleControls}
+            className="control-back"
+            aria-label="Volver a la pausa"
+          >
+            <IoCaretBack size={35} />
+          </button>
+        </div>
+        <div className="control-list">
+          {list.map(({ keys, description }) => (
+            <div key={description} className="control-item">
+              <div className="control-description">{description}</div>
+              <div className="control-keys">
+                {keys.map((key) => (
+                  <div key={key} className="control-key">
+                    {key}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

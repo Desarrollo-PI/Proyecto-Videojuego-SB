@@ -1,4 +1,4 @@
-const Victory = ({ isOpenVictory, handleExit }) => {
+const Victory = ({ isOpenVictory, handleNext, handleExit }) => {
   if (!isOpenVictory) {
     return null
   }
@@ -8,7 +8,12 @@ const Victory = ({ isOpenVictory, handleExit }) => {
       <div className="victory">
         <h1>HAS COMPLETADO EL NIVEL!</h1>
         <div className="victory-buttons">
-          <button onClick={handleExit}>Salir</button>
+          {handleNext && (
+            <button className="main" onClick={handleNext}>
+              Siguiente nivel
+            </button>
+          )}
+          <button onClick={handleExit}>Volver al menú</button>
         </div>
       </div>
     </div>

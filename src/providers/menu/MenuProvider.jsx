@@ -5,7 +5,6 @@ const MenuContext = createContext(null)
 const initialState = {
   isOpenMenu: false,
   isOpenControls: false,
-  isOpenSettings: false,
 }
 
 const menuReducer = (state, action) => {
@@ -20,11 +19,6 @@ const menuReducer = (state, action) => {
         ...state,
         isOpenControls: !state.isOpenControls,
       }
-    case 'TOGGLE_SETTINGS':
-      return {
-        ...state,
-        isOpenSettings: !state.isOpenSettings,
-      }
     case 'CLOSE_MENU':
       return {
         ...state,
@@ -33,12 +27,7 @@ const menuReducer = (state, action) => {
     case 'CLOSE_CONTROLS':
       return {
         ...state,
-        isOpenInstructions: false,
-      }
-    case 'CLOSE_SETTINGS':
-      return {
-        ...state,
-        isOpenSettings: false,
+        isOpenControls: false,
       }
     default:
       return state
@@ -56,10 +45,6 @@ export const MenuProvider = ({ children }) => {
     dispatch({ type: 'TOGGLE_CONTROLS' })
   }
 
-  const toggleSettings = () => {
-    dispatch({ type: 'TOGGLE_SETTINGS' })
-  }
-
   const closeMenu = () => {
     dispatch({ type: 'CLOSE_MENU' })
   }
@@ -68,23 +53,16 @@ export const MenuProvider = ({ children }) => {
     dispatch({ type: 'CLOSE_CONTROLS' })
   }
 
-  const closeSettings = () => {
-    dispatch({ type: 'CLOSE_SETTINGS' })
-  }
-
   const values = {
     isOpenMenu: state.isOpenMenu,
     isOpenControls: state.isOpenControls,
-    isOpenSettings: state.isOpenSettings,
   }
 
   const functions = {
     toggleMenu,
     toggleControls,
-    toggleSettings,
     closeMenu,
     closeControls,
-    closeSettings,
   }
 
   return (

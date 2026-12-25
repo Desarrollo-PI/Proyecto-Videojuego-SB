@@ -1,82 +1,96 @@
-import React, { useState } from 'react'
-import LevelCarousel from './LevelCarousel'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { FaChevronLeft, FaChevronRight, FaLock } from 'react-icons/fa'
+import { GiOpenTreasureChest } from 'react-icons/gi'
 import { useMusic } from '../../../providers/music/MusicProvider'
 import { useAuth } from '../../../providers/auth/AuthProvider'
+import LevelPreview from './LevelPreview'
+import LockView from './LockView'
+import { levels } from './levels'
 
 const LevelRouterPage = () => {
   const navigate = useNavigate()
   const { handleSound } = useMusic()
+  const { user } = useAuth()
+  const [index, setIndex] = useState(user.isGuest ? 0 : user.level - 1 || 0)
 
-  const { state, level } = useAuth()
-  const [index, setIndex] = useState(state.user.isGuest ? 0 : level - 1 || 0)
+  const level = levels[index]
+  const isLocked = (i) => user.level < i + 1
+  const found = Object.values(user[level.collectibles] ?? {})
 
-  const handleSelect = (selectedIndex) => {
-    setIndex(selectedIndex)
-  }
+  const move = (step) =>
+    setIndex((i) => (i + step + levels.length) % levels.length)
 
-  const onGoToFirsLevel = () => {
-    navigate('/level/one')
-  }
-
-  const onGoToSecondLevel = () => {
-    navigate('/level/two')
-  }
-
-  const onGoToThirdLevel = () => {
-    navigate('/level/three')
-  }
-
-  const onGoToFourthLevel = () => {
-    navigate('/level/four')
-  }
-
-  const onGoToLogin = () => {
-    navigate('/login')
-  }
-
-  const handleGoToLevel = async () => {
+  const play = () => {
+    if (isLocked(index)) return
     handleSound([], ['mainTheme'])
-    switch (index) {
-      case 0:
-        onGoToFirsLevel()
-        break
-      case 1:
-        onGoToSecondLevel()
-        break
-      case 2:
-        onGoToThirdLevel()
-        break
-      case 3:
-        onGoToFourthLevel()
-        break
-      default:
-        break
-    }
+    navigate(level.path)
   }
 
-  const unlockLevel = () => {
-    if (state.user.level >= index + 1) {
-      return false
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') move(-1)
+      if (event.key === 'ArrowRight') move(1)
+      // A focused button already answers to Enter.
+      if (event.key === 'Enter' && event.target === document.body) play()
     }
-    return true
-  }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
 
   return (
     <div className="level-selector-container">
-      <LevelCarousel
-        handleGoToLevel={handleGoToLevel}
-        handleSelect={handleSelect}
-        unlockLevel={unlockLevel}
-        index={index}
-      />
-      <button
-        className="play-button"
-        onClick={handleGoToLevel}
-        disabled={unlockLevel()}
-      >
-        Jugar
-      </button>
+      <div className="level-name" aria-live="polite">
+        <h2>{level.name}</h2>
+        <h3>{level.place}</h3>
+      </div>
+      <div className="level-stage">
+        <button
+          className="level-arrow"
+          aria-label="Nivel anterior"
+          onClick={() => move(-1)}
+        >
+          <FaChevronLeft size={36} />
+        </button>
+        <div className="level-view" onClick={play}>
+          {isLocked(index) ? <LockView /> : <LevelPreview index={index} />}
+        </div>
+        <button
+          className="level-arrow"
+          aria-label="Nivel siguiente"
+          onClick={() => move(1)}
+        >
+          <FaChevronRight size={36} />
+        </button>
+      </div>
+      <div className="level-tabs">
+        {levels.map(({ path, name, place }, i) => (
+          <button
+            key={path}
+            className="level-tab"
+            title={place}
+            aria-label={`${name}, ${place}`}
+            aria-current={i === index}
+            onClick={() => setIndex(i)}
+          >
+            <span>{isLocked(i) ? <FaLock size={16} /> : i + 1}</span>
+          </button>
+        ))}
+      </div>
+      <div className="level-play">
+        <button
+          className="play-button"
+          onClick={play}
+          disabled={isLocked(index)}
+        >
+          {isLocked(index) ? 'BLOQUEADO' : 'JUGAR'}
+        </button>
+        <div className="level-found" title="Objetos encontrados">
+          <GiOpenTreasureChest size={34} />
+          {found.filter(Boolean).length} / 5
+        </div>
+      </div>
+      <p className="level-keyboard">Para jugar necesitas un teclado</p>
     </div>
   )
 }

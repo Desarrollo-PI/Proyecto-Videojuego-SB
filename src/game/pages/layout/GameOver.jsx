@@ -8,8 +8,10 @@ const GameOver = ({ isOpenGameOver, handleExit }) => {
       <div className="gameover">
         <h1>HAS MUERTO!</h1>
         <div className="gameover-buttons">
-          <button onClick={() => window.location.reload()}>Reiniciar</button>
-          <button onClick={handleExit}>Salir</button>
+          <button className="main" onClick={() => window.location.reload()}>
+            Reintentar
+          </button>
+          <button onClick={handleExit}>Volver al menú</button>
         </div>
       </div>
     </div>

@@ -7,9 +7,11 @@ import LightsEnvironment from '../../globals/LightsEnvironment'
 import { Html } from '@react-three/drei'
 
 function FixedCamera({ position, lookAt }) {
-  const { camera } = useThree()
+  const { camera, size } = useThree()
 
-  camera.position.set(position[0], position[1], position[2])
+  // On a wide screen the height is the limit, so the camera comes closer.
+  const near = Math.min(1, Math.max(0.62, (0.6 * size.height) / size.width))
+  camera.position.set(...position.map((value) => value * near))
   camera.lookAt(lookAt[0], lookAt[1], lookAt[2])
 
   return null

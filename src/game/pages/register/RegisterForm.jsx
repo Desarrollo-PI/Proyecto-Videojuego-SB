@@ -59,7 +59,7 @@ const RegisterForm = ({ onRegister, onGoToLogin }) => {
     <div className="auth-form-container">
       <Form onSubmit={handleSubmit} className="register-form">
         <Row>
-          <Col xs={8}>
+          <Col xs={12} md={8}>
             <Row>
               <Form.Group controlId="formBasicEmail">
                 <Form.Label>EMAIL</Form.Label>
@@ -83,7 +83,7 @@ const RegisterForm = ({ onRegister, onGoToLogin }) => {
               </Col>
               <Col xs={6}>
                 <Form.Group controlId="formBasicPassword">
-                  <Form.Label>CONTRASENA</Form.Label>
+                  <Form.Label>CONTRASEÑA</Form.Label>
                   <InputGroup>
                     <Form.Control
                       type={showPassword ? 'text' : 'password'}
@@ -110,7 +110,8 @@ const RegisterForm = ({ onRegister, onGoToLogin }) => {
             </Row>
           </Col>
           <Col
-            xs={4}
+            xs={12}
+            md={4}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -130,7 +131,7 @@ const RegisterForm = ({ onRegister, onGoToLogin }) => {
           </Col>
         </Row>
 
-        <Button variant="primary" type="submit" style={{ width: '50%' }}>
+        <Button variant="primary" type="submit" style={{ minWidth: '50%' }}>
           REGISTRARSE
         </Button>
       </Form>

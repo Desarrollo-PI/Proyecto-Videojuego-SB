@@ -125,6 +125,4 @@ export function WorldLevelThree(props) {
   )
 }
 
-useGLTF.preload('/LevelThreePreview.glb')
-
 export const WorldLevelThreeWithRotation = withRotation(WorldLevelThree)

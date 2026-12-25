@@ -1,37 +1,45 @@
 import React, { useEffect } from 'react'
+import { useMusic } from '../../../providers/music/MusicProvider'
 
 const MenuGame = ({
   isOpenMenu,
-  isOpenGameOver,
+  isOpenControls,
+  isLevelOver,
   handleExit,
   toggleMenu,
   toggleControls,
-  toggleSettings,
 }) => {
-  const handleKeyDown = (event) => {
-    if (event.keyCode === 27 && !isOpenGameOver) {
-      toggleMenu()
-    }
-  }
+  const { isPlaying, mute, unmute } = useMusic()
 
   useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape' || isLevelOver) return
+      // From the controls, Escape goes back to the pause menu.
+      if (isOpenControls) toggleControls()
+      else toggleMenu()
+    }
+
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpenGameOver])
+  }, [isLevelOver, isOpenControls])
 
-  if (!isOpenMenu) return null
+  if (!isOpenMenu || isOpenControls) return null
 
   return (
     <div className="menu-container">
       <div className="menu">
         <h2>Menú de Pausa</h2>
         <div className="menu-body">
-          <button onClick={toggleMenu}>Continuar</button>
+          <button className="main" onClick={toggleMenu}>
+            Continuar
+          </button>
           <button onClick={toggleControls}>Controles</button>
-          <button onClick={toggleSettings}>Configuraciones</button>
-          <button onClick={handleExit}>Salir</button>
+          <button onClick={isPlaying ? mute : unmute}>
+            Sonido {isPlaying ? 'activado' : 'apagado'}
+          </button>
+          <button onClick={handleExit}>Volver al menú</button>
         </div>
       </div>
     </div>

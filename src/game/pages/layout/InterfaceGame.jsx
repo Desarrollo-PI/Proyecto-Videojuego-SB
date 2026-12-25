@@ -119,7 +119,7 @@ const InterfaceGame = ({
   isOpenMenu,
   isOpenControls,
   handleExit,
-  toggleSettings,
+  handleNext,
   toggleControls,
   toggleMenu,
   spells,
@@ -159,14 +159,15 @@ const InterfaceGame = ({
       <MenuGame
         handleExit={handleExit}
         isOpenMenu={isOpenMenu}
-        isOpenGameOver={currentHearts === 0}
-        toggleSettings={toggleSettings}
+        isOpenControls={isOpenControls}
+        isLevelOver={currentHearts === 0 || isOpenVictory}
         toggleControls={toggleControls}
         toggleMenu={toggleMenu}
       />
       <ControlsGame
         isOpenControls={isOpenControls}
         toggleControls={toggleControls}
+        spells={spells}
       />
       <LevelCollectibles collectibles={collelctibles} />
       <DialogBox
@@ -177,7 +178,11 @@ const InterfaceGame = ({
         dialogType={dialogType}
       />
       <GameOver isOpenGameOver={currentHearts === 0} handleExit={handleExit} />
-      <Victory isOpenVictory={isOpenVictory} handleExit={handleExit} />
+      <Victory
+        isOpenVictory={isOpenVictory}
+        handleNext={handleNext}
+        handleExit={handleExit}
+      />
       <RedBorder
         isOneHearth={currentHearts === 1}
         isPoisoned={isPoisoned}
