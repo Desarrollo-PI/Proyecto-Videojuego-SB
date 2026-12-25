@@ -6,13 +6,16 @@ import Loader from './Loader'
 import LightsEnvironment from '../../globals/LightsEnvironment'
 import { Html } from '@react-three/drei'
 
-function FixedCamera({ position, lookAt }) {
+function FixedCamera({ position, lookAt, near = 1, center = 0 }) {
   const { camera, size } = useThree()
 
-  // On a wide screen the height is the limit, so the camera comes closer.
-  const near = Math.min(1, Math.max(0.62, (0.6 * size.height) / size.width))
-  camera.position.set(...position.map((value) => value * near))
-  camera.lookAt(lookAt[0], lookAt[1], lookAt[2])
+  // On a narrow screen the camera goes back until the sides fit. The numbers
+  // come from measuring the widest level during a whole turn.
+  const sides = Math.pow((0.94 * size.height) / size.width, 0.62)
+  const zoom = Math.max(near, sides)
+  camera.position.set(...position.map((value) => value * zoom))
+  camera.lookAt(...lookAt)
+  camera.translateY(center * camera.position.length())
 
   return null
 }
@@ -20,6 +23,8 @@ function FixedCamera({ position, lookAt }) {
 const LayoutPreview = ({
   positionCamara,
   lookAt,
+  near,
+  center,
   positionDirectionalLight,
   intensityDirectionalLight,
   intensityAmbientLight,
@@ -32,8 +37,13 @@ const LayoutPreview = ({
   }
 
   return (
-    <Canvas>
-      <FixedCamera position={positionCamara} lookAt={lookAt} />
+    <Canvas dpr={[1, 1.5]}>
+      <FixedCamera
+        position={positionCamara}
+        lookAt={lookAt}
+        near={near}
+        center={center}
+      />
       <Suspense
         fallback={
           <Html>

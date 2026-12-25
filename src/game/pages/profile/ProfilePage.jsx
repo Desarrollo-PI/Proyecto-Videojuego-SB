@@ -56,7 +56,7 @@ const ProfilePage = () => {
             <div className="line-bold"></div>
             <h3>
               {state.user.isGuest
-                ? 'TU AVANCE SE GUARDA EN ESTE NAVEGADOR'
+                ? 'EL AVANCE SE GUARDA EN ESTE NAVEGADOR'
                 : state.user.email.toUpperCase()}
             </h3>
             <Row className="stadistic-info">

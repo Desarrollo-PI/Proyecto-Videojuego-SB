@@ -2,7 +2,7 @@ import React from 'react'
 import { IoCaretBack } from 'react-icons/io5'
 
 const controls = [
-  { keys: ['W', 'A', 'S', 'D'], description: 'Moverte' },
+  { keys: ['W', 'A', 'S', 'D'], description: 'Moverse' },
   { keys: ['Ratón'], description: 'Mirar alrededor' },
   { keys: ['Espacio'], description: 'Saltar' },
   { keys: ['Shift'], description: 'Correr' },

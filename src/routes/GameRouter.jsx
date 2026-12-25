@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom'
 import ProtectedRouter from './ProtectedRouter'
 import Loader from '../game/pages/layout/Loader'
+import { isTouch } from '../utils/is-touch'
 
 const LayoutLevel = React.lazy(() => import('../game/pages/layout/LayoutLevel'))
 const LayoutMain = React.lazy(() => import('../game/pages/layout/LayoutMain'))
@@ -35,7 +36,13 @@ const LevelFourPage = React.lazy(
 )
 
 /** Each level starts from zero, also when it comes right after another one. */
-const Level = () => <LayoutLevel key={useLocation().pathname} />
+const Level = () => {
+  const { pathname } = useLocation()
+
+  // Without a keyboard there is no way to play, or to leave the level.
+  if (isTouch()) return <Navigate replace to="/level-router" />
+  return <LayoutLevel key={pathname} />
+}
 
 const GameRouter = () => {
   return (

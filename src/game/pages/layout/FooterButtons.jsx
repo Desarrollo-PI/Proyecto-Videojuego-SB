@@ -39,8 +39,8 @@ const FooterButtons = () => {
         {location.pathname === '/level-router' && (
           <Button
             variant="secundary"
-            title="Tu mago"
-            aria-label="Tu mago"
+            title="Perfil"
+            aria-label="Perfil"
             onClick={onGoToProfile}
           >
             <GiWizardFace size={25} />

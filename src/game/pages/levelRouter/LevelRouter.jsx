@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FaChevronLeft, FaChevronRight, FaLock } from 'react-icons/fa'
 import { GiOpenTreasureChest } from 'react-icons/gi'
@@ -7,12 +7,17 @@ import { useAuth } from '../../../providers/auth/AuthProvider'
 import LevelPreview from './LevelPreview'
 import LockView from './LockView'
 import { levels } from './levels'
+import { isTouch } from '../../../utils/is-touch'
+
+const SWIPE = 40
 
 const LevelRouterPage = () => {
   const navigate = useNavigate()
   const { handleSound } = useMusic()
   const { user } = useAuth()
   const [index, setIndex] = useState(user.isGuest ? 0 : user.level - 1 || 0)
+
+  const touchX = useRef(0)
 
   const level = levels[index]
   const isLocked = (i) => user.level < i + 1
@@ -22,9 +27,18 @@ const LevelRouterPage = () => {
     setIndex((i) => (i + step + levels.length) % levels.length)
 
   const play = () => {
-    if (isLocked(index)) return
+    if (isLocked(index) || isTouch()) return
     handleSound([], ['mainTheme'])
     navigate(level.path)
+  }
+
+  const onTouchStart = (event) => {
+    touchX.current = event.touches[0].clientX
+  }
+
+  const onTouchEnd = (event) => {
+    const distance = event.changedTouches[0].clientX - touchX.current
+    if (Math.abs(distance) > SWIPE) move(distance < 0 ? 1 : -1)
   }
 
   useEffect(() => {
@@ -52,7 +66,12 @@ const LevelRouterPage = () => {
         >
           <FaChevronLeft size={36} />
         </button>
-        <div className="level-view" onClick={play}>
+        <div
+          className="level-view"
+          onClick={play}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
           {isLocked(index) ? <LockView /> : <LevelPreview index={index} />}
         </div>
         <button
@@ -78,19 +97,22 @@ const LevelRouterPage = () => {
         ))}
       </div>
       <div className="level-play">
-        <button
-          className="play-button"
-          onClick={play}
-          disabled={isLocked(index)}
-        >
-          {isLocked(index) ? 'BLOQUEADO' : 'JUGAR'}
-        </button>
+        {isTouch() ? (
+          <p className="level-computer">Se juega en computador</p>
+        ) : (
+          <button
+            className="play-button"
+            onClick={play}
+            disabled={isLocked(index)}
+          >
+            {isLocked(index) ? 'BLOQUEADO' : 'JUGAR'}
+          </button>
+        )}
         <div className="level-found" title="Objetos encontrados">
           <GiOpenTreasureChest size={34} />
           {found.filter(Boolean).length} / 5
         </div>
       </div>
-      <p className="level-keyboard">Para jugar necesitas un teclado</p>
     </div>
   )
 }

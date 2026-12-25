@@ -60,6 +60,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
+  height: 100dvh;
   padding: 0 16px;
   background-color: transparent;
 }
@@ -89,9 +90,11 @@
     color 0.5s ease;
 }
 
-.start-menu .btn:hover {
-  background-color: #ffffff;
-  color: #000;
+@media (hover: hover) {
+  .start-menu .btn:hover {
+    background-color: #ffffff;
+    color: #000;
+  }
 }
 
 /* The gold button is the one to go on with. */
@@ -104,11 +107,13 @@
   border-color: #b0955e;
 }
 
-.start-menu .btn.main:hover,
-.menu-body button.main:hover,
-.gameover-buttons button.main:hover,
-.victory-buttons button.main:hover {
-  background-color: #6e5729;
+@media (hover: hover) {
+  .start-menu .btn.main:hover,
+  .menu-body button.main:hover,
+  .gameover-buttons button.main:hover,
+  .victory-buttons button.main:hover {
+    background-color: #6e5729;
+  }
 }
 
 .main-container button:active,
@@ -235,14 +240,18 @@ button:focus-visible {
   width: 100%;
 }
 
-.auth-form button[type='submit']:hover {
-  background-color: #6e5729;
-  color: #ffffff;
+@media (hover: hover) {
+  .auth-form button[type='submit']:hover {
+    background-color: #6e5729;
+    color: #ffffff;
+  }
 }
 
-.auth-form-container button:hover {
-  background-color: #ffffff;
-  color: #000;
+@media (hover: hover) {
+  .auth-form-container button:hover {
+    background-color: #ffffff;
+    color: #000;
+  }
 }
 
 /* Header */
@@ -377,8 +386,10 @@ button:focus-visible {
   transition: color 0.3s ease;
 }
 
-.level-arrow:hover {
-  color: #ffffff;
+@media (hover: hover) {
+  .level-arrow:hover {
+    color: #ffffff;
+  }
 }
 
 .level-tabs {
@@ -410,8 +421,10 @@ button:focus-visible {
     sans-serif;
 }
 
-.level-tab:hover {
-  background-color: #6e5729;
+@media (hover: hover) {
+  .level-tab:hover {
+    background-color: #6e5729;
+  }
 }
 
 .level-tab[aria-current='true'] {
@@ -465,9 +478,11 @@ button:focus-visible {
     color 0.5s ease;
 }
 
-.play-button:hover {
-  background-color: #6e5729;
-  color: #ffffff;
+@media (hover: hover) {
+  .play-button:hover {
+    background-color: #6e5729;
+    color: #ffffff;
+  }
 }
 
 .play-button:disabled {
@@ -476,19 +491,15 @@ button:focus-visible {
   cursor: not-allowed;
 }
 
-.level-keyboard {
-  display: none;
+.level-computer {
+  grid-column: 2;
   margin: 0;
   color: #ffffff;
   font:
-    14px 'HarryPotter7',
+    16px 'HarryPotter7',
     sans-serif;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .level-keyboard {
-    display: block;
-  }
+  text-align: center;
+  text-shadow: #000 0px 0px 10px;
 }
 
 /* Turns off the windows of the castle that would shine behind the level. */
@@ -501,24 +512,6 @@ button:focus-visible {
     #1c1e28 82%,
     transparent 100%
   );
-}
-
-@media (max-width: 600px) {
-  .main-container:has(.level-selector-container) {
-    padding-bottom: 80px;
-  }
-
-  .level-stage {
-    gap: 0;
-  }
-
-  .level-arrow {
-    padding: 8px 2px;
-  }
-
-  .level-view {
-    height: clamp(170px, 100vh - 520px, 520px);
-  }
 }
 
 /* Footer Buttons */
@@ -554,10 +547,12 @@ button:focus-visible {
     color 0.5s ease;
 }
 
-.footer-settings-container button:hover,
-.footer-logout-container button:hover {
-  background-color: #ffffff;
-  color: #000;
+@media (hover: hover) {
+  .footer-settings-container button:hover,
+  .footer-logout-container button:hover {
+    background-color: #ffffff;
+    color: #000;
+  }
 }
 
 /* Perfil */
@@ -584,9 +579,11 @@ button:focus-visible {
     color 0.5s ease;
 }
 
-.profile-container button:hover {
-  background-color: #ffffff;
-  color: #000;
+@media (hover: hover) {
+  .profile-container button:hover {
+    background-color: #ffffff;
+    color: #000;
+  }
 }
 
 .paper-container {
@@ -673,30 +670,6 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-@media (max-width: 600px) {
-  .paper-container {
-    background-size: 100% 100%;
-    padding: 30px 24px 0;
-  }
-
-  .paper-container h1 {
-    font-size: 20px;
-  }
-
-  .paper-container h2 {
-    font-size: 32px;
-  }
-
-  .paper-container h3,
-  .paper-container h4 {
-    font-size: 18px;
-  }
-
-  .paper-container h5 {
-    font-size: 22px;
-  }
 }
 
 /* Game Indicators */
@@ -1306,5 +1279,272 @@ button:focus-visible {
   }
   100% {
     opacity: 0;
+  }
+}
+
+/* Phones. Only the menus, because the levels need a keyboard. */
+
+@media (max-width: 600px), (max-height: 480px) {
+  .main-container {
+    justify-content: safe center;
+    overflow-y: auto;
+    padding-block: 12px;
+  }
+
+  .auth-form-header h1 {
+    font-size: clamp(24px, 8.4vw, 40px);
+  }
+
+  .auth-form-header h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .auth-form-container {
+    width: 100%;
+  }
+
+  .auth-form-container hr {
+    display: none;
+  }
+
+  .auth-form input[type='email'],
+  .register-form input[type='email'],
+  .register-form input[type='text']:not(.password) {
+    margin-bottom: 14px;
+    padding-block: 11px;
+  }
+
+  .auth-form .password,
+  .register-form .password {
+    padding-block: 11px;
+  }
+
+  .auth-form-container button,
+  .auth-form-container button[type='submit'] {
+    padding-block: 13px;
+    margin-top: 16px !important;
+  }
+
+  .auth-form,
+  .register-form {
+    margin: 12px 0 0;
+  }
+
+  .house-carousel {
+    height: 118px;
+    margin-bottom: 0;
+  }
+
+  .house-carousel img {
+    width: 92px;
+  }
+
+  .register-form .col-md-4 {
+    margin-top: 14px;
+  }
+
+  .level-selector-container {
+    gap: 12px;
+  }
+
+  .level-name {
+    margin-top: 8px;
+  }
+
+  .level-stage {
+    gap: 0;
+  }
+
+  .level-arrow {
+    padding: 14px 4px;
+  }
+
+  .level-play {
+    grid-template-columns: auto;
+    gap: 8px;
+  }
+
+  .level-computer {
+    grid-column: 1;
+  }
+
+  .level-found {
+    justify-content: center;
+  }
+
+  .paper-container {
+    background-size: 100% 100%;
+    height: auto;
+    padding: 44px 24px 30px;
+  }
+
+  .paper-container h1 {
+    font-size: 20px;
+  }
+
+  .paper-container h2 {
+    margin-top: 12px;
+    font-size: 32px;
+  }
+
+  .paper-container h3,
+  .paper-container h4 {
+    font-size: 18px;
+  }
+
+  .paper-container h5 {
+    font-size: 22px;
+  }
+
+  .custom-alert {
+    right: 20px;
+  }
+}
+
+/* The windows would shine behind the texts. */
+@media (max-height: 480px), (orientation: portrait) {
+  .castle {
+    background-position: 38% 0;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-container:has(.start-menu) .auth-form-header h1 {
+    font-size: 15vw;
+  }
+
+  .main-container:has(.level-selector-container) {
+    padding-bottom: 76px;
+  }
+
+  .level-view {
+    height: clamp(170px, 100dvh - 400px, 460px);
+  }
+}
+
+/* A phone on its side. The level goes on the left and its data on the right. */
+@media (max-height: 480px) {
+  .auth-form-header h2 {
+    display: none;
+  }
+
+  .start-menu {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .start-menu .btn {
+    padding: 12px;
+  }
+
+  .auth-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    width: min(620px, 100%);
+  }
+
+  .auth-form button[type='submit'] {
+    grid-column: 1 / -1;
+  }
+
+  .register-form > .row {
+    flex-wrap: nowrap;
+  }
+
+  .register-form .col-md-4 {
+    flex: 0 0 34%;
+    margin: 0;
+  }
+
+  .register-form .col-md-8 {
+    flex: 0 0 66%;
+  }
+
+  .auth-form-container button,
+  .auth-form-container button[type='submit'] {
+    margin-top: 8px !important;
+    padding-block: 7px;
+  }
+
+  .level-selector-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 264px;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center;
+    column-gap: 20px;
+    max-width: 760px;
+  }
+
+  .level-stage {
+    grid-row: 1 / span 3;
+  }
+
+  .level-name {
+    align-self: end;
+  }
+
+  .level-name h3 {
+    font-size: 16px;
+  }
+
+  .level-tabs {
+    gap: 24px;
+  }
+
+  .level-view {
+    height: calc(100dvh - 90px);
+  }
+
+  .main-container:has(.profile-container) .auth-form-header {
+    display: none;
+  }
+
+  .paper-container {
+    padding: 32px 30px 20px;
+  }
+
+  .paper-container img {
+    max-height: 100px;
+    width: auto;
+  }
+
+  .paper-container h2,
+  .paper-container h3,
+  .paper-container h4,
+  .paper-container h5 {
+    margin-block: 6px 2px;
+  }
+
+  .profile-container {
+    gap: 8px;
+  }
+
+  .profile-container button {
+    padding-block: 5px;
+  }
+}
+
+/* The buttons of the corners need their place. */
+@media (max-height: 480px) and (max-width: 1000px) {
+  .level-play {
+    align-self: start;
+    grid-template-columns: auto auto;
+    gap: 10px;
+  }
+
+  .level-computer {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .level-found {
+    font-size: 16px;
+  }
+
+  .level-found svg {
+    width: 24px;
   }
 }
